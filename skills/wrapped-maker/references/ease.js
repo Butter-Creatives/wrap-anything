@@ -53,7 +53,7 @@ function easeOutQuart(t) {
 function easeInOutQuart(t) {
   return t < 0.5
     ? (t * 2) ** 4 * 0.5
-    : (1 - Math.abs(((t * 2) - 2) ** 3)) * 0.5 + 0.5;
+    : (1 - Math.abs(((t * 2) - 2) ** 4)) * 0.5 + 0.5;
 }
 
 function easeInQuint(t) {
@@ -67,7 +67,7 @@ function easeOutQuint(t) {
 function easeInOutQuint(t) {
   return t < 0.5
     ? (t * 2) ** 5 * 0.5
-    : (1 - Math.abs(((t * 2) - 2) ** 3)) * 0.5 + 0.5;
+    : (1 - Math.abs(((t * 2) - 2) ** 5)) * 0.5 + 0.5;
 }
 
 function easeInExpo(t) {

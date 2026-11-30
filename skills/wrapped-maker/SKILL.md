@@ -11,9 +11,13 @@ Use this technique to create Wrapped videos in the style of Spotify but with you
 
 Get the user, if not already provided, to give you the data they want to make Wrapped out of. This may be manual content they tell you, images/video they want included, a json/csv dump from some external service, etc. If the user does not have the data yet, research how to get it, and guide them through the process of giving it to you.
 
+- Prefer an official data export when the service offers one. Check the service's docs for how long it takes, and tell the user up front: some exports take hours or days, so they shouldn't expect the data to be available right away.
+- Only if there is no export, fall back to scraping the data from the service's pages in the browser. First make sure you have a way to drive the browser (e.g. computer use), since the user may need to sign in. Be aware of how long scraping will take: reading data page by page, or checking after every scroll, is slow.
+- For long scrolling lists, a fast approach is to inject a script that keeps scrolling the list until it reaches the date you need, and only then reads all the items from the page in one pass. See `references/scroll-scrape.js` for an example to adapt: the selectors in it are specific to one site.
+
 ## 2. Pick a style
 
-Figure out if the user wants a direct parody of Spotify Wrapped, in which case you will more directly use the code in the `references` folder for whichever year's style is needed in subsequent steps. Alternatively, if the user wants a more custom style, analyze their brand style (e.g. looking at a website or images), and you will write code *inspired* by the references folder but more heavily geared towards the motifs from their brand.
+Figure out if the user wants a direct parody of Spotify Wrapped, in which case you will more directly use the code in the `references` folder for whichever year's style is needed in subsequent steps. Alternatively, if the user wants a more custom style, analyze their brand style (e.g. looking at a website or images), and you will write code *inspired* by the references folder but more heavily geared towards the motifs from their brand. Unless the user is only asking to recolor Spotify's style, ask them to attach visual references (screenshots, brand images, other videos they like) before you start designing.
 
 ### Reference sketches
 
@@ -57,7 +61,7 @@ Each scene hovers around 7s. It can be shorter if there is not much content, and
 
 Copy `assets/template` to make the project for the user. Write a single p5.js 2.4.0 sketch that combines the pieces needed: backgrounds, foreground elements (custom layouts, or just simple text + images), and configure the variables for each to make sure the fonts and colors match either the originals, if doing a direct parody, or the user's chosen brand styles. Handle timing such that scenes play back one after the other. The template is set up to loop at a given amount of frames and also use that for the export duration; update that variable to be the sum of all the scene lengths.
 
-If you can, check that it runs and fix any errors you encounter before giving it to the user.
+If you can, check that it runs and fix any errors you encounter before giving it to the user. If you have computer use access, also inspect the sketch visually at several points in each scene to check your work, e.g. for text that is cut off, overlapping, or offscreen.
 
 ### Template conventions
 
@@ -66,6 +70,7 @@ If you can, check that it runs and fix any errors you encounter before giving it
 - The export button passes `totalFrames` to `exportVideo(totalFrames)`. Keep the sketch's loop and the button using the same constant.
 - Load fonts with `loadFont('<Google Fonts css2 URL>')`. WEBGL `text()` only works with a font loaded this way. The template already includes p5.woff2, which Google's woff2 files need.
 - The references write shaders with p5.strands: `buildMaterialShader(fn)` with `pixelInputs.begin()` / `pixelInputs.end()` (and `objectInputs`, `finalColor`, etc.). Follow that style.
+- Make sure text never gets cut off, overlaps other elements, or goes offscreen. Handle text wrapping.
 - Prefer constants at the top of the file over DOM inputs (color pickers, sliders) so the user can change things in the code.
 - `createVideo()` and `loadImage()` (for GIFs) are wrapped by the template so videos and GIFs follow the export clock automatically. Their files must be same-origin (see step 5).
 
@@ -84,4 +89,6 @@ The template code includes code to record an export at the click of a button. It
 
 ## 6. Ask the user if they want to make a template others can use
 
-If they want to, we can direct them to https://www.butter.video/dashboard?import=agent to begin the process of importing to a Butter template they can share to other people. It will need a zip of our project as input. Zip the project, give the result to the user, and give them the link to continue the process.
+We can direct the user to https://www.butter.video/dashboard?import=agent to begin the process of importing to a Butter template they can share to other people. It will need a zip of our project as input. Zip the project, give the result to the user, and give them the link to continue the process.
+
+Don't offer that link up front or ask whether they want to go there: they don't know what it is. First ask if they want to make a template they can send to other people. Only if they do, give them the zip and the link.
