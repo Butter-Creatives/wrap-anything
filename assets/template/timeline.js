@@ -11,7 +11,8 @@
  * video's speed, and nothing waits on requestAnimationFrame. Afterward the
  * live preview restarts from 0.
  *
- * Define `const totalFrames = ...` in the sketch (60fps).
+ * exportVideo(totalFrames) takes the clip length in frames (60fps). Pass the same
+ * constant the sketch loops its animation with.
  *
  * Media: createVideo() and loadImage() (for GIFs) are wrapped so videos and
  * GIFs are driven by the export clock instead of playing in real time; no
@@ -35,8 +36,6 @@
   // H.264 High level 5.0, then lower levels
   const CODECS = ['avc1.640032', 'avc1.64002A', 'avc1.4D4028']
   const FILENAME = 'wrapped.mp4'
-
-  const total = () => (typeof totalFrames === 'undefined' ? 5 * FPS : totalFrames)
 
   let p // the p5 instance
   let state = 'idle' // 'idle' | 'exporting'
@@ -166,9 +165,8 @@
     throw Error(`No supported H.264 encoder config for ${canvas.width}x${canvas.height}`)
   }
 
-  async function runExport() {
+  async function runExport(frames) {
     const canvas = p.canvas instanceof HTMLCanvasElement ? p.canvas : p.canvas.elt
-    const frames = total()
     const active = [...hooks]
     let encoder
     p.noLoop()
@@ -229,10 +227,14 @@
     }
   }
 
-  window.exportVideo = () => {
+  window.exportVideo = (totalFrames) => {
     if (state !== 'idle' || !p) return
+    if (!Number.isInteger(totalFrames) || totalFrames < 1) {
+      emit({ state: 'error', message: `exportVideo(totalFrames) needs a frame count, got ${totalFrames}` })
+      return
+    }
     state = 'exporting'
-    runExport()
+    runExport(totalFrames)
   }
 
   p5.registerAddon((p5, fn, lifecycles) => {
