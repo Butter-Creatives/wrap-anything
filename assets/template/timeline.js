@@ -42,13 +42,8 @@
   let state = 'idle' // 'idle' | 'exporting'
   let exportMs = 0
   let millisOffset = 0
+  let originalMillis
   const hooks = new Set()
-
-  const originalMillis = p5.prototype.millis
-  p5.prototype.millis = function () {
-    if (state === 'exporting') return exportMs
-    return originalMillis.call(this) - millisOffset
-  }
 
   function setFrameCount(n) {
     p.frameCount = n
@@ -149,26 +144,6 @@
   }
   window.syncToExport = syncToExport
 
-  const originalCreateVideo = p5.prototype.createVideo
-  p5.prototype.createVideo = function (...args) {
-    const video = originalCreateVideo.apply(this, args)
-    syncToExport(video)
-    return video
-  }
-
-  const originalLoadImage = p5.prototype.loadImage
-  p5.prototype.loadImage = async function (...args) {
-    const img = await originalLoadImage.apply(this, args)
-    if (img?.gifProperties) syncToExport(img)
-    return img
-  }
-
-  const originalRemove = p5.MediaElement.prototype.remove
-  p5.MediaElement.prototype.remove = function (...args) {
-    unsync(this)
-    return originalRemove.apply(this, args)
-  }
-
   // ---- Export ---------------------------------------------------------------
 
   async function pickConfig(canvas) {
@@ -261,6 +236,33 @@
   }
 
   p5.registerAddon((p5, fn, lifecycles) => {
+    originalMillis = fn.millis
+    fn.millis = function () {
+      if (state === 'exporting') return exportMs
+      return originalMillis.call(this) - millisOffset
+    }
+
+    // Drive videos and GIFs from the export clock automatically
+    const originalCreateVideo = fn.createVideo
+    fn.createVideo = function (...args) {
+      const video = originalCreateVideo.apply(this, args)
+      syncToExport(video)
+      return video
+    }
+
+    const originalLoadImage = fn.loadImage
+    fn.loadImage = async function (...args) {
+      const img = await originalLoadImage.apply(this, args)
+      if (img?.gifProperties) syncToExport(img)
+      return img
+    }
+
+    const originalRemove = p5.MediaElement.prototype.remove
+    p5.MediaElement.prototype.remove = function (...args) {
+      unsync(this)
+      return originalRemove.apply(this, args)
+    }
+
     lifecycles.postsetup = function () {
       p = this
       this.frameRate(FPS)

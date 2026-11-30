@@ -32,11 +32,12 @@ window.addEventListener('timeline-export', ({ detail }) => {
 })
 </script>
 <script>
-const totalFrames = 5 * 60 // clip length in frames (60fps)
+const totalFrames = 12 * 60 // clip length in frames (12s at 60fps)
 
 // ---- Sketch -----------------------------------------------------------------
 // Canvas is 360x640 CSS px; pixelDensity(3) makes the actual pixels 1080x1920.
-// WEBGL's origin is the canvas center. Use millis() / frameCount for timing.
+// WEBGL's origin is the canvas center. For timing, use frameCount % totalFrames
+// so the preview loops; the export records exactly one pass (frames 1..totalFrames).
 function setup() {
   createCanvas(360, 640, WEBGL)
   pixelDensity(3)
@@ -47,7 +48,8 @@ function draw() {
   background('#000')
   noStroke()
   fill('#f582e5')
-  const progress = constrain(millis() / (totalFrames * 1000 / 60), 0, 1)
+  const frame = (frameCount - 1) % totalFrames // 0..totalFrames-1
+  const progress = frame / (totalFrames - 1)
   circle(0, map(progress, 0, 1, -height/3, height/3), 80)
   pop()
 }
