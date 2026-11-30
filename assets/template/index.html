@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrapped</title>
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/p5.woff2@0.0.3/lib/p5.woff2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.min.js"></script>
+<script src="timeline.js"></script>
+<style>
+  body { margin: 0; padding: 16px; background: #222; color: #eee; font: 14px sans-serif; }
+  main, #controls { display: flex; justify-content: center; }
+  #controls { gap: 12px; align-items: center; margin-top: 12px; }
+  button { font: inherit; padding: 8px 16px; }
+</style>
+</head>
+<body>
+<main></main>
+<div id="controls">
+  <button id="export" onclick="exportVideo()">Export MP4</button>
+  <span id="status"></span>
+</div>
+<script>
+// Exports a 1080x1920 (9:16) 60fps H.264 .mp4 of the first `totalFrames` frames.
+window.addEventListener('timeline-export', ({ detail }) => {
+  document.getElementById('export').disabled = detail.state === 'exporting'
+  document.getElementById('status').textContent =
+    detail.state === 'exporting' ? `Rendering ${detail.frame} / ${detail.total}`
+    : detail.state === 'error' ? `Export failed: ${detail.message}`
+    : ''
+})
+</script>
+<script>
+const totalFrames = 5 * 60 // clip length in frames (60fps)
+
+// ---- Sketch -----------------------------------------------------------------
+// Canvas is 360x640 CSS px; pixelDensity(3) makes the actual pixels 1080x1920.
+// WEBGL's origin is the canvas center. Use millis() / frameCount for timing.
+function setup() {
+  createCanvas(360, 640, WEBGL)
+  pixelDensity(3)
+}
+
+function draw() {
+  push()
+  background('#000')
+  noStroke()
+  fill('#f582e5')
+  const progress = constrain(millis() / (totalFrames * 1000 / 60), 0, 1)
+  circle(0, map(progress, 0, 1, -height/3, height/3), 80)
+  pop()
+}
+</script>
+</body>
+</html>
