@@ -31,6 +31,8 @@ Each file is a standalone, runnable HTML page with one p5.js sketch. Colors, tex
 | `references/2025/flip.html` | A staggered grid of coins flipping over in a wave, plus a wobbling line | Background |
 | `references/2025/ranking-simple.html` | A ranked list: number column, then each entry on a filled bar, text shrunk to fit, centered on the canvas | Multi Spotlight (Top N), brings its own content |
 
+`references/ease.js` is a set of easing functions (`linear`, plus sine, quad, cubic, quart, quint, expo, circ, and elastic, each as `easeIn`, `easeOut`, and `easeInOut`). Each takes a progress `t` from 0 to 1 and returns the eased value. Copy the ones you need into the sketch.
+
 ## 3. Pick scenes
 
 A Wrapped template will have a number of scenes, starting with an intro and generally ending with an end card. Here are types of scenes you may pull from (you may have more than one of each, especially if using them for different metrics):
