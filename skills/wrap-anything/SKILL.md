@@ -1,9 +1,9 @@
 ---
-name: wrapped-maker
+name: wrap-anything
 description: Create Wrapped videos inspired by Spotify with your own content and style. Use when the user wants a Wrapped or year-in-review style video made from their own data.
 ---
 
-# Wrapped Maker
+# Wrap Anything
 
 Use this technique to create Wrapped videos in the style of Spotify but with your own content.
 

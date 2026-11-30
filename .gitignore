@@ -159,4 +159,4 @@ vite.config.ts.timestamp-*
 # Other
 .DS_Store
 components.csv
-skills/wrapped-maker/assets/template/examples
+skills/wrap-anything/assets/template/examples

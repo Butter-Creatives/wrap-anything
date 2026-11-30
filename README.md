@@ -1,21 +1,12 @@
-<div align="center">
-
-# Wrapped Maker
+# Wrap Anything
 
 **An agent skill for making Wrapped-style year-in-review videos.**
 
 Turn your own data into a vertical, animated recap in the style of Spotify Wrapped with any agent that supports skills.
 
-<!-- TODO: add a hero GIF or video of an example Wrapped, e.g. assets/hero.gif -->
-<img src="TODO-hero.gif" alt="TODO: example Wrapped video" width="360">
-
-<sub>TODO: caption, e.g. "Every frame above was written by an agent using this skill."</sub>
-
-</div>
-
 ## Overview
 
-Wrapped Maker turns a coding agent into a Wrapped video maker. Give it your data (a CSV or JSON export, a list of favorites, photos and clips) and it will:
+Wrap Anything turns a coding agent into a Wrapped video maker. Give it your data (a CSV or JSON export, a list of favorites, photos and clips) and it will:
 
 - Pick a style: a direct parody of Spotify Wrapped, or a custom look
 - Plan the scenes: intro, big counts, spotlights on your top items, rankings, archetypes, facts, transitions and an end card
@@ -38,7 +29,7 @@ The skill is a playbook (`SKILL.md`) plus a project template with the export cod
 Run this in your project folder. It works with Claude Code, Codex, Cursor and other agents that support skills:
 
 ```bash
-npx skills add Butter-Creatives/wrapped-maker
+npx skills add Butter-Creatives/wrap-anything
 ```
 
 You need Node.js installed. The installer asks which agent you use and copies the skill to the right folder.
@@ -46,7 +37,7 @@ You need Node.js installed. The installer asks which agent you use and copies th
 ### Manual install
 
 1. Click **Code → Download ZIP** at the top of this page and unzip it.
-2. Copy the `skills/wrapped-maker` folder into one of these locations:
+2. Copy the `skills/wrap-anything` folder into one of these locations:
    - `~/.claude/skills/` to use it in every project (on Windows: `C:\Users\<you>\.claude\skills\`)
    - `.claude/skills/` inside a project to use it only there
 3. Restart Claude Code.
@@ -54,5 +45,5 @@ You need Node.js installed. The installer asks which agent you use and copies th
 For Codex, Cursor or other agents, copy the folder into your project and tell the agent:
 
 ```text
-Read skills/wrapped-maker/SKILL.md and follow it to make a Wrapped video.
+Read skills/wrap-anything/SKILL.md and follow it to make a Wrapped video.
 ```
