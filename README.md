@@ -26,12 +26,10 @@ The skill is a playbook (`SKILL.md`) plus a project template with the export cod
 
 ## Examples
 
-TODO: replace these with real videos made with the skill.
-
-| TODO: Title | TODO: Title | TODO: Title |
-|:---:|:---:|:---:|
-| [<img src="TODO-example-1.jpg" width="240" alt="TODO">](TODO-link-1) | [<img src="TODO-example-2.jpg" width="240" alt="TODO">](TODO-link-2) | [<img src="TODO-example-3.jpg" width="240" alt="TODO">](TODO-link-3) |
-| [TODO: Watch](TODO-link-1) | [TODO: Watch](TODO-link-2) | [TODO: Watch](TODO-link-3) |
+| Google Maps | Bluesky | GitHub | YouTube Music |
+|:---:|:---:|:---:|:---:|
+| [<img src="examples/google-maps.jpg" width="200" alt="Google Maps Wrapped">](examples/google-maps.mp4) | [<img src="examples/bluesky.jpg" width="200" alt="Bluesky Wrapped">](examples/bluesky.mp4) | [<img src="examples/github.jpg" width="200" alt="GitHub Wrapped">](examples/github.mp4) | [<img src="examples/youtube-music.jpg" width="200" alt="YouTube Music Wrapped">](examples/youtube-music.mp4) |
+| [Watch](examples/google-maps.mp4) | [Watch](examples/bluesky.mp4) | [Watch](examples/github.mp4) | [Watch](examples/youtube-music.mp4) |
 
 ## Installation
 
