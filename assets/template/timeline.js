@@ -1,12 +1,13 @@
 /**
- * Timeline + MP4 export for p5.js 2.x sketches. Load after p5.js and
- * mp4-muxer, before the sketch.
+ * Timeline + video export for p5.js 2.x sketches. Load after p5.js,
+ * mp4-muxer, and webm-muxer, before the sketch.
  *
  * Normally millis() and frameCount behave exactly like stock p5, and the
  * sketch runs live. exportVideo() instead renders the sketch offline: it
  * stops the live loop, then for each of `totalFrames` frames it sets
  * frameCount, locks millis() to (frameCount - 1) / 60 seconds, calls
- * redraw(), and encodes the canvas to H.264 with WebCodecs. Timestamps come
+ * redraw(), and encodes the canvas with WebCodecs: H.264 in an MP4, or VP9 in
+ * a WebM if the browser can't encode H.264. Timestamps come
  * from the frame index, not the clock, so a slow draw never changes the
  * video's speed, and nothing waits on requestAnimationFrame. Afterward the
  * live preview restarts from 0.
@@ -33,9 +34,32 @@
   const FPS = 60
   const BITRATE = 30e6
   const KEYFRAME_EVERY = FPS
-  // H.264 High level 5.0, then lower levels
-  const CODECS = ['avc1.640032', 'avc1.64002A', 'avc1.4D4028']
-  const FILENAME = 'wrapped.mp4'
+  const FILENAME = 'wrapped'
+
+  // Tried in order; the first format with a supported encoder config wins.
+  const FORMATS = [
+    {
+      ext: 'mp4',
+      mime: 'video/mp4',
+      muxer: 'Mp4Muxer',
+      muxerVideoCodec: 'avc',
+      muxerOptions: { fastStart: false },
+      evenDimensionsOnly: true,
+      bitrateMode: 'constant',
+      // H.264 High level 5.0, then lower levels
+      codecs: ['avc1.640032', 'avc1.64002A', 'avc1.4D4028'],
+    },
+    {
+      ext: 'webm',
+      mime: 'video/webm',
+      muxer: 'WebMMuxer',
+      muxerVideoCodec: 'V_VP9',
+      muxerOptions: {},
+      bitrateMode: 'variable',
+      // VP9 profile 0, 8-bit, level 4.1 then 4.0
+      codecs: ['vp09.00.41.08', 'vp09.00.40.08'],
+    },
+  ]
 
   let p // the p5 instance
   let state = 'idle' // 'idle' | 'exporting'
@@ -145,24 +169,25 @@
 
   // ---- Export ---------------------------------------------------------------
 
-  async function pickConfig(canvas) {
-    if (!window.VideoEncoder) throw Error('This browser has no WebCodecs VideoEncoder (try Chrome)')
-    if (canvas.width % 2 || canvas.height % 2) {
-      throw Error(`H.264 needs even dimensions, canvas is ${canvas.width}x${canvas.height}`)
-    }
-    for (const codec of CODECS) {
-      const config = {
-        codec,
-        width: canvas.width,
-        height: canvas.height,
-        bitrate: BITRATE,
-        latencyMode: 'quality',
-        framerate: FPS,
-        bitrateMode: 'constant',
+  // Returns { format, config } for the first format this browser can encode.
+  async function pickFormat(canvas) {
+    if (!window.VideoEncoder) throw Error('This browser has no WebCodecs VideoEncoder')
+    for (const format of FORMATS) {
+      if (format.evenDimensionsOnly && (canvas.width % 2 || canvas.height % 2)) continue
+      for (const codec of format.codecs) {
+        const config = {
+          codec,
+          width: canvas.width,
+          height: canvas.height,
+          bitrate: BITRATE,
+          latencyMode: 'quality',
+          framerate: FPS,
+          bitrateMode: format.bitrateMode,
+        }
+        if ((await VideoEncoder.isConfigSupported(config)).supported) return { format, config }
       }
-      if ((await VideoEncoder.isConfigSupported(config)).supported) return config
     }
-    throw Error(`No supported H.264 encoder config for ${canvas.width}x${canvas.height}`)
+    throw Error(`No supported H.264 or VP9 encoder for a ${canvas.width}x${canvas.height} canvas`)
   }
 
   async function runExport(frames) {
@@ -171,11 +196,17 @@
     let encoder
     p.noLoop()
     try {
-      const config = await pickConfig(canvas)
-      const muxer = new Mp4Muxer.Muxer({
-        target: new Mp4Muxer.ArrayBufferTarget(),
-        video: { codec: 'avc', width: canvas.width, height: canvas.height, frameRate: FPS },
-        fastStart: false,
+      const { format, config } = await pickFormat(canvas)
+      const Muxer = window[format.muxer]
+      const muxer = new Muxer.Muxer({
+        target: new Muxer.ArrayBufferTarget(),
+        video: {
+          codec: format.muxerVideoCodec,
+          width: canvas.width,
+          height: canvas.height,
+          frameRate: FPS,
+        },
+        ...format.muxerOptions,
       })
       let failure
       encoder = new VideoEncoder({
@@ -210,8 +241,8 @@
       muxer.finalize()
 
       const a = document.createElement('a')
-      a.href = URL.createObjectURL(new Blob([muxer.target.buffer], { type: 'video/mp4' }))
-      a.download = FILENAME
+      a.href = URL.createObjectURL(new Blob([muxer.target.buffer], { type: format.mime }))
+      a.download = `${FILENAME}.${format.ext}`
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
       emit({ state: 'idle' })

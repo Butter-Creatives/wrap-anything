@@ -12,9 +12,7 @@
 /**
  * Wrapped Ranking Simple (2025)
  * A ranked list: a number column, then each entry on a filled bar with the
- * text shrunk to fit. This is a *component*, not a full frame: the canvas
- * height follows the number of non-empty rows. When combining into a single
- * sketch, draw it inside a translate()/createGraphics() region.
+ * text shrunk to fit, centered on the canvas. Empty entries are skipped.
  *
  * Font: Dela Gothic One (regular)
  */
@@ -33,8 +31,7 @@ const numWidth = 40
 
 async function setup() {
   font = await loadFont(FONT_URL)
-  const rows = max(1, items.filter(t => t).length)
-  createCanvas(360, rows * (maxSize + padding), WEBGL)
+  createCanvas(360, 640, WEBGL)
   pixelDensity(3)
 }
 
