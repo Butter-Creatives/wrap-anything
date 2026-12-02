@@ -24,11 +24,11 @@ The skill is a playbook (`SKILL.md`) plus a project template with the export cod
 
 The 2026 Spotify Wrapped template, as a full video and as the standalone pieces in `skills/wrap-anything/references/2026/` that you can mix into your own scenes.
 
-| Full video | Year card | Stat counter | Ranked list |
+| Year card | Stat counter | Ranked list | Top songs |
 |:---:|:---:|:---:|:---:|
-| [<img src="examples/spotify.gif" width="170" alt="Spotify Wrapped 2026">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [<img src="examples/spotify-year-card.gif" width="170" alt="Year card">](skills/wrap-anything/references/2026/year-card.html) | [<img src="examples/spotify-stat-counter.gif" width="170" alt="Stat counter">](skills/wrap-anything/references/2026/stat-counter.html) | [<img src="examples/spotify-ranked-list.gif" width="170" alt="Ranked list">](skills/wrap-anything/references/2026/ranked-list.html) |
-| Top songs | Trading cards | Ripple background |   |
-| [<img src="examples/spotify-top-songs-list.gif" width="170" alt="Top songs list">](skills/wrap-anything/references/2026/top-songs-list.html) | [<img src="examples/spotify-trading-card-pack.gif" width="170" alt="Trading card pack">](skills/wrap-anything/references/2026/trading-card-pack.html) | [<img src="examples/spotify-ripple-background.gif" width="170" alt="Ripple background">](skills/wrap-anything/references/2026/ripple-background.html) |   |
+| [<img src="examples/spotify-year-card.gif" width="170" alt="Year card">](skills/wrap-anything/references/2026/year-card.html) | [<img src="examples/spotify-stat-counter.gif" width="170" alt="Stat counter">](skills/wrap-anything/references/2026/stat-counter.html) | [<img src="examples/spotify-ranked-list.gif" width="170" alt="Ranked list">](skills/wrap-anything/references/2026/ranked-list.html) | [<img src="examples/spotify-top-songs-list.gif" width="170" alt="Top songs list">](skills/wrap-anything/references/2026/top-songs-list.html) |
+| Trading cards | Ripple background | Focus Song |   |
+| [<img src="examples/spotify-trading-card-pack.gif" width="170" alt="Trading card pack">](skills/wrap-anything/references/2026/trading-card-pack.html) | [<img src="examples/spotify-ripple-background.gif" width="170" alt="Ripple background">](skills/wrap-anything/references/2026/ripple-background.html) | [<img src="examples/spotify.gif" width="170" alt="Focus Song">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) |   |
 
 ### New templates in original styles
 
