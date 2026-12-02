@@ -34,6 +34,16 @@ Each file is a standalone, runnable HTML page with one p5.js sketch. Colors, tex
 | `references/2025/concentric.html` | A band of rippling concentric rings with one highlighted ring, plus a wobbling line | Background |
 | `references/2025/flip.html` | A staggered grid of coins flipping over in a wave, plus a wobbling line | Background |
 | `references/2025/ranking-simple.html` | A ranked list: number column, then each entry on a filled bar, text shrunk to fit, centered on the canvas | Multi Spotlight (Top N), brings its own content |
+| `references/2026/year-card.html` | Glowing concentric rings with either the big gradient year or a spinning globe in the middle | Intro or End card (includes the year text) |
+| `references/2026/ripple-background.html` | Blurred 3D petal shapes drifting in two groups, mapped through a 5-stop palette with grain; several presets | Background |
+| `references/2026/stat-counter.html` | One big number that counts up, with a headline that changes by stage and a label underneath | Count, brings its own content |
+| `references/2026/ranked-list.html` | A title and numbered rows that slide in, with one highlighted row and an equalizer | Multi Spotlight (Top N), brings its own content |
+| `references/2026/top-songs-list.html` | Rows of rank number, cover art, song and artist that slide in from the left | Multi Spotlight (Top N), brings its own content and images |
+| `references/2026/album-grid-reveal.html` | A dim wall of covers pops in tile by tile with a wandering bulge, then the featured cover zooms to the center | Spotlight, brings its own images |
+| `references/2026/gradient-scrim.html` | A soft dark gradient from the top or bottom edge, to keep text legible over a photo | Overlay for Spotlight |
+| `references/2026/trading-card-pack.html` | A foil pack tears open and 3D trading cards are revealed one by one, the last with a holo foil effect | Multi Spotlight (Top N), brings its own content and images |
+
+The 2026 references that show images load them from `references/2026/images/`, so they need to be served from a local server (e.g. `npx http-server`) rather than opened from `file://`.
 
 `references/ease.js` is a set of easing functions (`linear`, plus sine, quad, cubic, quart, quint, expo, circ, and elastic, each as `easeIn`, `easeOut`, and `easeInOut`). Each takes a progress `t` from 0 to 1 and returns the eased value. Copy the ones you need into the sketch.
 

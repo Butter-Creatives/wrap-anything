@@ -13,14 +13,14 @@ Wrap Anything turns a coding agent into a Wrapped video maker. Give it your data
 - Write the whole video as a single p5.js sketch, with colors, fonts and text in constants you can edit
 - Give you a page to preview it and an export button that records it as a 1080x1920, 60fps video
 
-The skill is a playbook (`SKILL.md`) plus a project template with the export code, and reference sketches from the 2024 and 2025 styles for the agent to draw from.
+The skill is a playbook (`SKILL.md`) plus a project template with the export code, and reference sketches from the 2024, 2025, and 2026 styles for the agent to draw from.
 
 ## Examples
 
-| Google Maps | Bluesky | GitHub | YouTube Music |
+| Spotify | Bluesky | GitHub | YouTube Music |
 |:---:|:---:|:---:|:---:|
-| [<img src="examples/google-maps.jpg" width="200" alt="Google Maps Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/google-maps.mp4) | [<img src="examples/bluesky.jpg" width="200" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.jpg" width="200" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/youtube-music.jpg" width="200" alt="YouTube Music Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
-| [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/google-maps.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
+| [<img src="examples/spotify.jpg" width="200" alt="Spotify Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [<img src="examples/bluesky.jpg" width="200" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.jpg" width="200" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/youtube-music.jpg" width="200" alt="YouTube Music Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
+| [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
 
 ## Installation
 
