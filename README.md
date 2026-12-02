@@ -70,6 +70,12 @@ Read skills/wrap-anything/SKILL.md and follow it to make a Wrapped video.
 - The setup here can make use of shader effects as well as media and standard shapes and text
 - Export code is already handled, no need to fumble around screen recording a webpage your agent made
 
+Claude on its own vs. Claude with this skill, given the same data:
+
+| Claude | Claude + Wrap Anything |
+|:---:|:---:|
+| [<img src="examples/claude.gif" width="170" alt="Claude">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/claude.mp4) | [<img src="examples/claude-wrap-anything.gif" width="170" alt="Claude + Wrap Anything">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/claude-wrap-anything.mp4) |
+
 ## Why use Butter's [on-platform Wrap Anything tool?](https://butter.video/dashboard/wrap-anything)
 
 - Instead of getting a single video as output, you also get an editable project in a video editor, broken down into approachable, reusable pieces
