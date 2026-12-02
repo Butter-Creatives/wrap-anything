@@ -20,10 +20,21 @@ The skill is a playbook (`SKILL.md`) plus a project template with the export cod
 
 ## Examples
 
-| Spotify | Bluesky | GitHub | YouTube Music |
+### Make your own version of Spotify's style
+
+The 2026 Spotify Wrapped template, as a full video and as the standalone pieces in `skills/wrap-anything/references/2026/` that you can mix into your own scenes.
+
+| Full video | Year card | Stat counter | Ranked list |
 |:---:|:---:|:---:|:---:|
-| [<img src="examples/spotify.jpg" width="200" alt="Spotify Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [<img src="examples/bluesky.jpg" width="200" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.jpg" width="200" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/youtube-music.jpg" width="200" alt="YouTube Music Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
-| [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [Watch](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
+| [<img src="examples/spotify.gif" width="200" alt="Spotify Wrapped 2026">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) | [<img src="examples/spotify-year-card.gif" width="200" alt="Year card">](skills/wrap-anything/references/2026/year-card.html) | [<img src="examples/spotify-stat-counter.gif" width="200" alt="Stat counter">](skills/wrap-anything/references/2026/stat-counter.html) | [<img src="examples/spotify-ranked-list.gif" width="200" alt="Ranked list">](skills/wrap-anything/references/2026/ranked-list.html) |
+| Top songs | Trading cards | Ripple background |   |
+| [<img src="examples/spotify-top-songs-list.gif" width="200" alt="Top songs list">](skills/wrap-anything/references/2026/top-songs-list.html) | [<img src="examples/spotify-trading-card-pack.gif" width="200" alt="Trading card pack">](skills/wrap-anything/references/2026/trading-card-pack.html) | [<img src="examples/spotify-ripple-background.gif" width="200" alt="Ripple background">](skills/wrap-anything/references/2026/ripple-background.html) |   |
+
+### New templates in original styles
+
+| Google Maps | Bluesky | GitHub | YouTube Music |
+|:---:|:---:|:---:|:---:|
+| [<img src="examples/google-maps.gif" width="200" alt="Google Maps Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/google-maps.mp4) | [<img src="examples/bluesky.gif" width="200" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.gif" width="200" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/youtube-music.gif" width="200" alt="YouTube Music Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
 
 ## Installation
 
