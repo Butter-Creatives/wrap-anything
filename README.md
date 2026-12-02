@@ -30,6 +30,14 @@ We've converted components of the Spotify Wrapped 2026 interface into code for y
 | Trading cards | Ripple background | Album grid reveal | Focus Song |
 | [<img src="examples/spotify-trading-card-pack.gif" width="170" alt="Trading card pack">](skills/wrap-anything/references/2026/trading-card-pack.html) | [<img src="examples/spotify-ripple-background.gif" width="170" alt="Ripple background">](skills/wrap-anything/references/2026/ripple-background.html) | [<img src="examples/spotify-album-grid-reveal.gif" width="170" alt="Album grid reveal">](skills/wrap-anything/references/2026/album-grid-reveal.html) | [<img src="examples/spotify.gif" width="170" alt="Focus Song">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/spotify.mp4) |
 
+### Templates by other designers
+
+We also include code for wrapped-inspired templates made by other designers, such as Stretchy Wrapped by Jake Welch.
+
+| Stretchy Wrapped by Jake Welch |
+|:---:|
+| [<img src="examples/stretchy-wrapped.gif" width="170" alt="Stretchy Wrapped by Jake Welch">](skills/wrap-anything/references/stretchy-wrapped/) |
+
 ### New templates in original styles
 
 Here are some examples of original templates made using this skill.

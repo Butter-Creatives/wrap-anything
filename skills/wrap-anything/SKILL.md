@@ -42,8 +42,12 @@ Each file is a standalone, runnable HTML page with one p5.js sketch. Colors, tex
 | `references/2026/album-grid-reveal.html` | A dim wall of covers pops in tile by tile with a wandering bulge, then the featured cover zooms to the center | Spotlight, brings its own images |
 | `references/2026/gradient-scrim.html` | A soft dark gradient from the top or bottom edge, to keep text legible over a photo | Overlay for Spotlight |
 | `references/2026/trading-card-pack.html` | A foil pack tears open and 3D trading cards are revealed one by one, the last with a holo foil effect | Multi Spotlight (Top N), brings its own content and images |
+| `references/stretchy-wrapped/stretchy-highlight.html` | By Jake Welch. A headline ribbon stretches in, catches a falling cover and bounces, then lets it drop to the center with a name and stat below | Spotlight, brings its own content and image |
+| `references/stretchy-wrapped/stretchy-top-5.html` | By Jake Welch. Five rows of text and covers float and stretch like rubber bands, then settle into a ranked list | Multi Spotlight (Top N), brings its own content and images |
+| `references/stretchy-wrapped/stretchy-year.html` | By Jake Welch. A justified lockup of text lines (e.g. YOUR YEAR / 2026 / IN REVIEW) stretches in while image tiles pop up around it | Intro (includes the year text), brings its own images |
+| `references/stretchy-wrapped/stretchy-overview.html` | By Jake Welch. A tilted cover swings between two columns of stretchy text, then snaps into a summary with two ranked lists and two big stats | End card or recap, brings its own content and image |
 
-The 2026 references that show images load them from `references/2026/images/`, so they need to be served from a local server (e.g. `npx http-server`) rather than opened from `file://`.
+The 2026 references that show images load them from `references/2026/images/`, and the stretchy-wrapped ones from `references/stretchy-wrapped/images/`, so they need to be served from a local server (e.g. `npx http-server`) rather than opened from `file://`.
 
 `references/ease.js` is a set of easing functions (`linear`, plus sine, quad, cubic, quart, quint, expo, circ, and elastic, each as `easeIn`, `easeOut`, and `easeInOut`). Each takes a progress `t` from 0 to 1 and returns the eased value. Copy the ones you need into the sketch.
 
