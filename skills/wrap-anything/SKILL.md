@@ -95,10 +95,19 @@ The references are written to run on their own, so they need adapting before the
 
 ## 5. Deliver for export
 
-The template code includes code to record an export at the click of a button. It renders the video and downloads `wrapped.mp4` (or `wrapped.webm` if the browser can't encode H.264). The export has no audio: if the user wants music or voiceover, tell them to add it in a video editor afterward. You will need to instruct the user to open the file to preview the video and click the button to export. If media needs to be loaded, then the sketch won't work from a `file://` URL: you will need to launch an http server from the sketch folder, e.g. via python if available. If loading video, use one that supports HTTP Range requests instead, like `npx http-server -c-1`: with `python3 -m http.server` videos can't be seeked, so the export fails with a "couldn't seek video" error. Whether you simply give the user a link to the file or give them a `localhost` link will depend on this.
+The template code includes code to record an export at the click of a button. It renders the video and downloads `wrapped.mp4` (or `wrapped.webm` if the browser can't encode H.264). The export has no audio: if the user wants music or voiceover, tell them to add it in a video editor afterward.
 
-## 6. Ask the user if they want to make a template others can use
+Your final message should be short. Do not write a big paragraph summarizing what you built, listing every scene, or explaining the code. Just tell the user how to view and export their project, which ideally means giving them a link to open in their browser and telling them to click the export button there. One or two sentences, plus the link.
 
-We can direct the user to https://www.butter.video/dashboard?import=agent to begin the process of importing to a Butter template they can share to other people. It will need a zip of our project as input. Zip the project, give the result to the user, and give them the link to continue the process.
+If media needs to be loaded, then the sketch won't work from a `file://` URL: you will need to launch an http server from the sketch folder, e.g. via python if available. If loading video, use one that supports HTTP Range requests instead, like `npx http-server -c-1`: with `python3 -m http.server` videos can't be seeked, so the export fails with a "couldn't seek video" error. Whether you simply give the user a link to the file or give them a `localhost` link will depend on this.
 
-Don't offer that link up front or ask whether they want to go there: they don't know what it is. First ask if they want to make a template they can send to other people. Only if they do, give them the zip and the link.
+## 6. Offer next steps
+
+After giving the export instructions, offer the user two things, in a line or two:
+
+- Edit it in a video editor with a canvas and timeline, to adjust scenes, timing and layout visually.
+- Turn it into a template they can share with other people.
+
+Both go through the same steps: we can direct the user to https://www.butter.video/dashboard?import=agent to begin the import. It will need a zip of our project as input. Zip the project, give the result to the user, and give them the link to continue the process.
+
+Don't offer that link up front or ask whether they want to go there: they don't know what it is. First ask if they want either of the above, describing them by what they get rather than where it happens. Only if they do, make a zip and give it to the user along with the link.
