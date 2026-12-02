@@ -4,6 +4,9 @@
 
 Turn your own data into a vertical, animated recap in the style of Spotify Wrapped with any agent that supports skills.
 
+> [!TIP]
+> [Reach out to Butter](https://www.butter.video/contact) if you want to create Wrapped videos at scale for your business!
+
 ## Overview
 
 Wrap Anything turns a coding agent into a Wrapped video maker. Give it your data (a CSV or JSON export, a list of favorites, photos and clips) and it will:
@@ -47,3 +50,15 @@ For Codex, Cursor or other agents, copy the folder into your project and tell th
 ```text
 Read skills/wrap-anything/SKILL.md and follow it to make a Wrapped video.
 ```
+
+## Why use this skill?
+
+- If you want to directly use Spotify's style, no need to spend time and money reverse engineering the look: we've already coded it up, and your agent can borrow the code.
+- The setup here can make use of shader effects as well as media and standard shapes and text
+- Export code is already handled, no need to fumble around screen recording a webpage your agent made
+
+## Why use Butter's [on-platform Wrap Anything tool?](https://butter.video/dashboard/wrap-anything)
+
+- Instead of getting a single video as output, you also get an editable project in a video editor, broken down into approachable, reusable pieces
+- Tweak visuals or add sounds easily
+- Get a shareable link to send to other people to make their own version of your template
