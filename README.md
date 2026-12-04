@@ -86,6 +86,13 @@ Claude on its own vs. Claude with this skill, given the same data:
 
 ## Why use Butter's [on-platform Wrap Anything tool?](https://butter.video/dashboard/wrap-anything)
 
-- Instead of getting a single video as output, you also get an editable project in a video editor, broken down into approachable, reusable pieces
-- Tweak visuals or add sounds easily
-- Get a shareable link to send to other people to make their own version of your template
+Skip the install. Make it in Butter for free.
+- **Build your own Wrapped with AI or remix a template for free.** Start from scratch, or from Wrapped templates the community made, without spending tokens.
+- **Get more than a flat file.** Every Wrapped is an editable project with layers and reusable components you can customize.
+- **Built for agent and human editing.** Edit through AI chat, or directly on the canvas and timeline.
+- **Token-free edits.** Add sound, fine-tune visuals or adjust timing without paying for iterations.
+- **Easy collaboration.** Send a link so others can make their own version of your template.
+
+<hr />
+
+Made by Butter (https://www.butter.video/)
