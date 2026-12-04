@@ -42,9 +42,9 @@ We also include code for wrapped-inspired templates made by other designers, suc
 
 Here are some examples of original templates made using this skill.
 
-| Google Maps | Bluesky | GitHub | YouTube Music |
+| Google Maps | Bluesky | GitHub | Letterboxd |
 |:---:|:---:|:---:|:---:|
-| [<img src="examples/google-maps.gif" width="170" alt="Google Maps Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/google-maps.mp4) | [<img src="examples/bluesky.gif" width="170" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.gif" width="170" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/youtube-music.gif" width="170" alt="YouTube Music Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/youtube-music.mp4) |
+| [<img src="examples/google-maps.gif" width="170" alt="Google Maps Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/google-maps.mp4) | [<img src="examples/bluesky.gif" width="170" alt="Bluesky Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/bluesky.mp4) | [<img src="examples/github.gif" width="170" alt="GitHub Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/github.mp4) | [<img src="examples/letterboxd.gif" width="170" alt="Letterboxd Wrapped">](https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/letterboxd.mp4) |
 
 ## Installation
 
