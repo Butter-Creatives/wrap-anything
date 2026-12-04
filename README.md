@@ -1,5 +1,7 @@
 # Wrap Anything
 
+<p align="center"><img src="examples/hero.gif" width="640" alt="Wrap Anything: customize Spotify's style, or make something new"></p>
+
 **An agent skill for making Wrapped-style year-in-review videos.**
 
 Turn your own data into a vertical, animated recap in the style of Spotify Wrapped with any agent that supports skills.
