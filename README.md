@@ -9,6 +9,28 @@ Turn your own data into a vertical, animated recap in the style of Spotify Wrapp
 > [!TIP]
 > [Reach out to Butter](https://www.butter.video/contact) if you want to create Wrapped videos at scale for your business!
 
+## Quick start
+
+Install the skill in your project folder:
+
+```bash
+npx skills add Butter-Creatives/wrap-anything
+```
+
+Then ask your agent for a Wrapped. Public data is the fastest way to try it, since there's no export to wait for:
+
+```text
+make me a github wrapped video. I'm @your-username
+```
+
+No data handy? Point it at the sample reading log:
+
+```text
+make a wrapped video from https://raw.githubusercontent.com/Butter-Creatives/wrap-anything/main/examples/data/reading-2026.csv
+```
+
+<p align="center"><a href="https://github.com/Butter-Creatives/wrap-anything/raw/refs/heads/main/examples/prompt-to-video.mp4"><img src="examples/prompt-to-video.gif" width="240" alt="A one-line prompt, then the Pinterest Wrapped video it produced"></a></p>
+
 ## Overview
 
 Wrap Anything turns a coding agent into a Wrapped video maker. Give it your data (a CSV or JSON export, a list of favorites, photos and clips) and it will:
@@ -88,11 +110,11 @@ Claude on its own vs. Claude with this skill, given the same data:
 
 ## Why use Butter's [on-platform Wrap Anything tool?](https://butter.video/dashboard/wrap-anything)
 
-Skip the install. Make it in Butter for free.
-- **Build your own Wrapped with AI or remix a template for free.** Start from scratch, or from Wrapped templates the community made, without spending tokens.
+Skip the install. Start from a Wrapped template or design your own, then edit any part of it with AI or directly on the canvas.
+- **Start from community templates.** Remix Wrapped templates the community made, or build a new one with AI.
 - **Get more than a flat file.** Every Wrapped is an editable project with layers and reusable components you can customize.
 - **Built for agent and human editing.** Edit through AI chat, or directly on the canvas and timeline.
-- **Token-free edits.** Add sound, fine-tune visuals or adjust timing without paying for iterations.
+- **Hand edits cost no tokens.** Add sound, fine-tune visuals or adjust timing on the canvas and timeline without paying for each iteration.
 - **Easy collaboration.** Send a link so others can make their own version of your template.
 
 <hr />
