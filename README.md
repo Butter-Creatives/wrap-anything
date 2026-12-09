@@ -2,7 +2,7 @@
 
 <p align="center"><img src="examples/hero.gif" width="640" alt="Wrap Anything: customize Spotify's style, or make something new"></p>
 
-**An agent skill for making Wrapped-style year-in-review videos.**
+**A free, open-source agent skill for making Wrapped-style year-in-review videos.**
 
 Turn your own data into a vertical, animated recap in the style of Spotify Wrapped with any agent that supports skills.
 
@@ -10,6 +10,8 @@ Turn your own data into a vertical, animated recap in the style of Spotify Wrapp
 > [Reach out to Butter](https://www.butter.video/contact) if you want to create Wrapped videos at scale for your business!
 
 ## Quick start
+
+Free and MIT licensed. It runs with your own agent, no Butter account needed.
 
 Install the skill in your project folder:
 
@@ -110,8 +112,8 @@ Claude on its own vs. Claude with this skill, given the same data:
 
 ## Why use Butter's [on-platform Wrap Anything tool?](https://butter.video/dashboard/wrap-anything)
 
-Skip the install. Start from a Wrapped template or design your own, then edit any part of it with AI or directly on the canvas.
-- **Start from community templates.** Remix Wrapped templates the community made, or build a new one with AI.
+Skip the install. Fill in a Wrapped template and export it for free, or customize it with AI using Butter credits.
+- **Start from community templates.** Fill them in and export for free, or restyle them with AI.
 - **Get more than a flat file.** Every Wrapped is an editable project with layers and reusable components you can customize.
 - **Built for agent and human editing.** Edit through AI chat, or directly on the canvas and timeline.
 - **Hand edits cost no tokens.** Add sound, fine-tune visuals or adjust timing on the canvas and timeline without paying for each iteration.
